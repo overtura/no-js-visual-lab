@@ -18,6 +18,7 @@
       <div class="header-tools">
         <nav aria-label="주요 섹션">
           <a href="#popover">Popover</a>
+          <a href="#dialog">Dialog</a>
           <a href="#accordion">Accordion</a>
           <a href="#recipes">Recipes</a>
           <a href="#tokens">Tokens</a>
@@ -50,6 +51,7 @@
       <div id="lab-menu" class="popover-menu popover-panel lab-panel" popover>
         <strong>실험 메뉴</strong>
         <a href="#popover">선언형 popover</a>
+        <a href="#dialog">네이티브 dialog form</a>
         <a href="#accordion">details accordion</a>
         <a href="#selectors">:has 상태 카드</a>
       </div>
@@ -64,6 +66,58 @@
           <h3>JavaScript 없음</h3>
           <p>이 패널은 HTML 속성만으로 열리고 닫힙니다. 스타일과 위치는 CSS가 담당합니다.</p>
         </article>
+      </section>
+
+      <section id="dialog" class="lab-section split dialog-lab">
+        <div class="section-copy">
+          <p class="eyebrow">native dialog form</p>
+          <h2>모달과 폼 검증도 브라우저에 맡깁니다.</h2>
+          <p>
+            <code>commandfor</code>로 모달을 열고 <code>form method=&quot;dialog&quot;</code>와
+            이메일 검증으로 완료 조건까지 선언합니다.
+          </p>
+        </div>
+        <div class="dialog-preview lab-panel">
+          <span class="dialog-chip">HTML command</span>
+          <h3>다음 실험 소식을 받아보세요.</h3>
+          <p>열기, 입력 검증, 닫기까지 런타임 코드 없이 이어지는 네이티브 흐름입니다.</p>
+          <button class="primary dialog-open" commandfor="lab-dialog" command="show-modal">
+            알림 폼 열기
+          </button>
+        </div>
+        <dialog
+          id="lab-dialog"
+          class="lab-dialog"
+          aria-labelledby="dialog-title"
+          aria-describedby="dialog-description"
+        >
+          <form class="dialog-form" method="dialog">
+            <header>
+              <span class="dialog-chip">native modal</span>
+              <h3 id="dialog-title">실험 알림 등록</h3>
+              <p id="dialog-description">올바른 이메일 형식을 입력하면 브라우저가 폼을 완료합니다.</p>
+            </header>
+            <div class="dialog-field">
+              <label for="dialog-email">알림 이메일</label>
+              <input
+                id="dialog-email"
+                name="email"
+                type="email"
+                placeholder="lab@example.com"
+                autocomplete="email"
+                required
+                autofocus
+              />
+              <p class="field-feedback feedback-default">필수 입력과 이메일 형식을 HTML 속성으로 검사합니다.</p>
+              <p class="field-feedback feedback-invalid">이메일 형식을 다시 확인해 주세요.</p>
+              <p class="field-feedback feedback-valid">등록할 수 있는 이메일 형식입니다.</p>
+            </div>
+            <menu class="dialog-actions">
+              <button class="dialog-cancel" value="cancel" formnovalidate>취소</button>
+              <button class="primary" value="subscribe">등록하고 닫기</button>
+            </menu>
+          </form>
+        </dialog>
       </section>
 
       <section id="accordion" class="lab-section split">
