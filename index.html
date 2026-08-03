@@ -25,7 +25,7 @@
           <a href="#selectors">CSS State</a>
         </nav>
         <div class="motion-switch">
-          <input id="static-preview" type="checkbox" />
+          <input id="static-preview" class="state-input" type="checkbox" />
           <label for="static-preview">정적 보기</label>
         </div>
       </div>
@@ -148,20 +148,20 @@
           <p>radio 선택 상태와 <code>:has()</code>로 세 가지 native UI 레시피를 전환하고, 필요한 HTML·CSS 신호를 함께 확인합니다.</p>
         </div>
         <div class="recipe-switcher">
-          <fieldset class="recipe-controls">
+          <fieldset class="state-controls">
             <legend>레시피 선택</legend>
-            <div class="recipe-options">
-              <input id="recipe-popover" type="radio" name="recipe" checked />
+            <div class="state-options recipe-options">
+              <input id="recipe-popover" class="state-input" type="radio" name="recipe" checked />
               <label for="recipe-popover">
                 <strong>Popover</strong>
                 <span>짧은 문맥 도움말</span>
               </label>
-              <input id="recipe-accordion" type="radio" name="recipe" />
+              <input id="recipe-accordion" class="state-input" type="radio" name="recipe" />
               <label for="recipe-accordion">
                 <strong>Accordion</strong>
                 <span>하나씩 여는 설명</span>
               </label>
-              <input id="recipe-state" type="radio" name="recipe" />
+              <input id="recipe-state" class="state-input" type="radio" name="recipe" />
               <label for="recipe-state">
                 <strong>State</strong>
                 <span>입력값으로 바꾸는 화면</span>
@@ -195,14 +195,14 @@
           <p>radio 상태와 <code>:has()</code>만으로 미리보기 카드의 강조 토큰과 안내 문구를 바꿉니다.</p>
         </div>
         <div class="token-switcher lab-panel">
-          <fieldset class="tone-controls">
+          <fieldset class="state-controls">
             <legend>강조 톤 선택</legend>
-            <div class="tone-options">
-              <input id="tone-primary" type="radio" name="tone" checked />
+            <div class="state-options tone-options">
+              <input id="tone-primary" class="state-input" type="radio" name="tone" checked />
               <label for="tone-primary">Primary</label>
-              <input id="tone-teal" type="radio" name="tone" />
+              <input id="tone-teal" class="state-input" type="radio" name="tone" />
               <label for="tone-teal">Teal</label>
-              <input id="tone-rose" type="radio" name="tone" />
+              <input id="tone-rose" class="state-input" type="radio" name="tone" />
               <label for="tone-rose">Rose</label>
             </div>
           </fieldset>
@@ -225,7 +225,7 @@
       <section id="selectors" class="lab-section state-lab">
         <h2>CSS 상태 실험</h2>
         <div class="toggle-card lab-panel">
-          <input id="intense" type="checkbox" />
+          <input id="intense" class="state-input" type="checkbox" />
           <label for="intense">고대비 모드</label>
           <p>체크 상태는 JavaScript 없이 <code>:has()</code> 선택자로 카드 전체 스타일을 바꿉니다.</p>
           <p class="state-note state-note-default">현재는 기본 대비 상태입니다. 버튼을 눌러 카드 강조 상태를 비교하세요.</p>
