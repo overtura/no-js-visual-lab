@@ -37,7 +37,7 @@
     font: inherit;
   }
 
-  :where(a, button, input, summary):focus-visible {
+  :where(a, button, input, select, summary):focus-visible {
     outline: 3px solid color-mix(in srgb, var(--color-primary) 34%, transparent);
     outline-offset: 3px;
   }
@@ -466,6 +466,183 @@
     margin: 12px 0 0;
     padding-top: 12px;
     border-top: 1px solid color-mix(in srgb, var(--panel-border, var(--color-border)) 72%, transparent);
+  }
+
+  .select-bench {
+    min-width: 0;
+    display: grid;
+    gap: 12px;
+    padding: clamp(20px, 4vw, 28px);
+  }
+
+  .select-label {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .custom-select {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-frame);
+    padding: 0 14px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    font: inherit;
+    font-weight: 700;
+  }
+
+  .select-help {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .select-stage {
+    --select-accent: var(--color-primary);
+    --select-soft: #eef3ff;
+    min-height: 210px;
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    margin-top: 6px;
+    border-left: 6px solid var(--select-accent);
+    border-radius: var(--radius-frame);
+    padding: clamp(20px, 4vw, 28px);
+    background: linear-gradient(135deg, var(--select-soft), #ffffff 64%);
+    transition:
+      border-color var(--motion-standard),
+      background var(--motion-standard);
+  }
+
+  .select-stage h3,
+  .select-stage p {
+    margin: 0;
+  }
+
+  .select-stage h3 {
+    font-size: clamp(24px, 4cqi, 38px);
+    line-height: 1.1;
+  }
+
+  .select-stage p {
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .select-chip {
+    justify-self: start;
+    border: 1px solid color-mix(in srgb, var(--select-accent) 42%, transparent);
+    border-radius: 5px;
+    padding: 5px 8px;
+    color: var(--select-accent);
+    background: rgb(255 255 255 / 72%);
+    font-family: var(--font-code);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .select-note {
+    display: none;
+  }
+
+  .select-bench:has(option[value='structure']:checked) .select-note-structure,
+  .select-bench:has(option[value='state']:checked) .select-note-state,
+  .select-bench:has(option[value='fallback']:checked) .select-note-fallback {
+    display: block;
+  }
+
+  .select-bench:has(option[value='state']:checked) .select-stage {
+    --select-accent: var(--color-teal);
+    --select-soft: #e7fbf7;
+  }
+
+  .select-bench:has(option[value='fallback']:checked) .select-stage {
+    --select-accent: var(--color-rose);
+    --select-soft: #fff0f6;
+  }
+
+  @supports (appearance: base-select) {
+    .custom-select,
+    .custom-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .custom-select {
+      padding: 0;
+    }
+
+    .custom-select > button {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      border: 0;
+      padding: 0 14px;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+    }
+
+    .custom-select::picker(select) {
+      margin-block: 8px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-frame);
+      padding: 6px;
+      background: var(--color-surface);
+      box-shadow: var(--shadow-popover);
+    }
+
+    .custom-select option {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .custom-select option:checked {
+      color: var(--color-primary);
+      background: #eef3ff;
+    }
+
+    .custom-select option::checkmark {
+      color: var(--color-primary);
+    }
+
+    .option-swatch {
+      width: 12px;
+      aspect-ratio: 1;
+      border-radius: var(--radius-pill);
+      background: var(--option-accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--option-accent) 12%, transparent);
+    }
+
+    .swatch-structure {
+      --option-accent: var(--color-primary);
+    }
+
+    .swatch-state {
+      --option-accent: var(--color-teal);
+    }
+
+    .swatch-fallback {
+      --option-accent: var(--color-rose);
+    }
+
+    .custom-select option strong {
+      font-size: 14px;
+    }
+
+    selectedcontent {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
   }
 
   .recipe-switcher {
