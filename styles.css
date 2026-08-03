@@ -170,8 +170,7 @@
     align-items: center;
   }
 
-  .motion-switch input,
-  .recipe-options input {
+  .state-input {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -475,20 +474,20 @@
     gap: 12px;
   }
 
-  .recipe-controls {
+  .state-controls {
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .recipe-controls legend {
+  .state-controls legend {
     margin-bottom: 10px;
     color: var(--color-muted);
     font-size: 14px;
     font-weight: 800;
   }
 
-  .recipe-options {
+  .state-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
@@ -597,32 +596,6 @@
     display: grid;
     gap: 20px;
     padding: 22px;
-  }
-
-  .tone-controls {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .tone-controls legend {
-    margin-bottom: 10px;
-    color: var(--color-muted);
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .tone-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .tone-options input {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    opacity: 0;
   }
 
   .tone-options label {
@@ -759,13 +732,6 @@
     display: none;
   }
 
-  .toggle-card input {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    opacity: 0;
-  }
-
   .toggle-card:has(input:checked) {
     --panel-border: var(--color-text);
     color: var(--color-bg);
@@ -862,11 +828,7 @@ body:has(#static-preview:checked) *::after {
 }
 
 @media (max-width: 560px) {
-  .tone-options {
-    grid-template-columns: 1fr;
-  }
-
-  .recipe-options {
+  .state-options {
     grid-template-columns: 1fr;
   }
 }
