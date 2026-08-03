@@ -259,6 +259,164 @@
     color: var(--color-primary);
   }
 
+  .dialog-preview {
+    min-height: 260px;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 14px;
+    padding: clamp(22px, 4vw, 34px);
+    background:
+      linear-gradient(135deg, #eef3ff, #ffffff 64%),
+      var(--color-surface);
+  }
+
+  .dialog-preview h3,
+  .dialog-preview p,
+  .dialog-form h3,
+  .dialog-form p {
+    margin: 0;
+  }
+
+  .dialog-preview h3 {
+    font-size: clamp(26px, 4cqi, 42px);
+    line-height: 1.08;
+  }
+
+  .dialog-preview p,
+  .dialog-form p {
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .dialog-chip {
+    border: 1px solid color-mix(in srgb, var(--color-primary) 34%, var(--color-border));
+    border-radius: 5px;
+    padding: 5px 8px;
+    color: var(--color-primary);
+    background: rgb(255 255 255 / 74%);
+    font-family: var(--font-code);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .dialog-open {
+    margin-top: 4px;
+  }
+
+  .lab-dialog {
+    width: min(calc(100% - 32px), 520px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-frame);
+    color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .lab-dialog::backdrop {
+    background: rgb(16 22 37 / 44%);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-form {
+    display: grid;
+    gap: 22px;
+    padding: clamp(22px, 5vw, 34px);
+  }
+
+  .dialog-form header {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+  }
+
+  .dialog-form h3 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.05;
+  }
+
+  .dialog-field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .dialog-field label {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .dialog-field input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-frame);
+    padding: 0 14px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    font: inherit;
+  }
+
+  .dialog-field input:user-invalid {
+    border-color: var(--color-rose);
+    box-shadow: 0 0 0 3px rgb(255 77 141 / 12%);
+  }
+
+  .dialog-field input:user-valid {
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgb(0 168 148 / 12%);
+  }
+
+  .field-feedback {
+    font-size: 13px;
+  }
+
+  .feedback-invalid,
+  .feedback-valid {
+    display: none;
+  }
+
+  .dialog-field:has(input:user-invalid) .feedback-default,
+  .dialog-field:has(input:user-valid) .feedback-default {
+    display: none;
+  }
+
+  .dialog-field:has(input:user-invalid) .feedback-invalid,
+  .dialog-field:has(input:user-valid) .feedback-valid {
+    display: block;
+  }
+
+  .dialog-field:has(input:user-invalid) .feedback-invalid {
+    color: #c92565;
+  }
+
+  .dialog-field:has(input:user-valid) .feedback-valid {
+    color: #007d70;
+  }
+
+  .dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dialog-cancel {
+    min-height: 46px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 0 18px;
+    color: var(--color-muted);
+    background: var(--color-surface);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+  }
+
   .accordion {
     display: grid;
     gap: 12px;
