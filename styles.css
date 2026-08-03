@@ -136,6 +136,7 @@
     display: grid;
     gap: 24px;
     align-items: center;
+    scroll-margin-top: 96px;
     border-top: 1px solid var(--color-border);
     padding: 44px 0;
   }
@@ -812,8 +813,11 @@ body:has(#static-preview:checked) *::after {
   }
 
   .site-header {
-    align-items: flex-start;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 14px;
+    padding-block: 14px;
   }
 
   .demo-orbit {
@@ -821,10 +825,39 @@ body:has(#static-preview:checked) *::after {
   }
 
   .header-tools {
-    align-items: flex-start;
-    justify-content: flex-start;
-    flex-direction: column;
-    gap: 10px;
+    display: contents;
+  }
+
+  .site-header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: thin;
+  }
+
+  .site-header nav a {
+    min-height: 36px;
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 0 12px;
+    background: var(--color-surface);
+  }
+
+  .motion-switch {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .lab-section {
+    scroll-margin-top: 120px;
   }
 }
 
